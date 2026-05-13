@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmark Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <h1>Bookmark Manager</h1>
+        <p>Save, browse, and manage your favorite links.</p>
+      </header>
+
+      <!-- Main Section -->
+      <section id="main-section" class="card">
+        <div class="control-group">
+          <label for="category-dropdown">Select Category</label>
+          <select id="category-dropdown">
+            <option value="Work">Work</option>
+            <option value="Learning">Learning</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Tools">Tools</option>
+            <option value="Shopping">Shopping</option>
+          </select>
+        </div>
+
+        <div class="button-row">
+          <button id="add-bookmark-button" class="btn btn-primary">Add Bookmark</button>
+          <button id="view-category-button" class="btn btn-secondary">View Category</button>
+        </div>
+      </section>
+
+      <!-- Form Section -->
+      <section id="form-section" class="card hidden">
+        <h2>Add to <span class="category-name">Category</span></h2>
+
+        <div class="form-group">
+          <label for="name">Bookmark Name</label>
+          <input id="name" type="text" placeholder="e.g. MDN Web Docs" />
+        </div>
+
+        <div class="form-group">
+          <label for="url">Bookmark URL</label>
+          <input id="url" type="url" placeholder="https://example.com" />
+          <p id="url-preview" class="url-preview hidden">
+            <a id="url-preview-link" href="#" target="_blank" rel="noopener noreferrer">Open link in new tab</a>
+          </p>
+        </div>
+
+        <div class="button-row" id="saveCancel">
+          <button id="add-bookmark-button-form" class="btn btn-primary">Save Bookmark</button>
+          <button id="close-form-button" class="btn btn-ghost">Cancel</button>
+        </div>
+      </section>
+
+      <!-- Bookmark List Section -->
+      <section id="bookmark-list-section" class="card hidden">
+        <h2><span class="category-name">Category</span> Bookmarks</h2>
+
+        <div id="category-list" class="bookmark-list">
+          <!-- JS should render:
+               - <p>No Bookmarks Found</p>
+               - or radio inputs + labels with anchors -->
+        </div>
+
+        <div class="button-row" id="cancelDel">
+          <button id="delete-bookmark-button" class="btn btn-danger">Delete Selected</button>
+          <button id="close-list-button" class="btn btn-ghost">Back</button>
+        </div>
+      </section>
+      <script src="app.js"></script>
+    </div>
+  </body>
+</html>
